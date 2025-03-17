@@ -1,0 +1,11 @@
+[Unit]
+Description=Disable secondary display for GNOME, including after wake from suspend
+PartOf=gnome-session-wayland@gnome.target
+After=suspend.target gnome-session-wayland@gnome.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/gdctl set -LpM DP-1 --mode 2560x1440@119.998+vrr
+
+[Install]
+WantedBy=suspend.target graphical-session.target

@@ -1,0 +1,8 @@
+[Unit]
+Description=Automount home share on NAS
+
+[Automount]
+Where=/run/media/david/home
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,15 @@
+[Unit]
+Description=Change the container image reference to a registry on boot
+Documentation=https://bootc-dev.github.io/bootc/man/bootc-switch.html
+ConditionPathExists=/run/ostree-booted
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecCondition=/usr/bin/bash -c '[[ $(bootc status | yq '\''.spec.image.transport'\'') != registry ]]'
+ExecStart=/usr/bin/bash -c 'bootc switch --enforce-container-sigpolicy --quiet "$(yq -oy '\''.transports.docker | keys[0]'\'' /etc/containers/policy.json)"'
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

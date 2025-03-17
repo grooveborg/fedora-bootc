@@ -1,0 +1,84 @@
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/gradient-zenith/wave-layer-7-orange.png'
+picture-uri-dark='file:///usr/share/backgrounds/gradient-zenith/wave-layer-7-purple.png'
+
+[org.gnome.desktop.interface]
+accent-color='purple'
+color-scheme='prefer-dark'
+font-name='Adwaita Sans 11'
+gtk-theme='adw-gtk3-dark'
+monospace-font-name='Adwaita Mono 11'
+document-font-name='Adwaita Sans 11'
+
+[org.gnome.desktop.privacy]
+remove-old-temp-files=true
+
+[org.gnome.desktop.screensaver]
+lock-enabled=false
+picture-uri='file:///usr/share/backgrounds/gradient-zenith/wave-layer-7-purple.png'
+
+[org.gnome.desktop.search-providers]
+enabled=['org.gnome.Calculator.desktop']
+
+[org.gnome.desktop.search-providers]
+disabled=['org.gnome.Software.desktop']
+
+[org.gnome.desktop.wm.preferences]
+focus-mode='sloppy'
+titlebar-font='Adwaita Sans Bold 11'
+
+[org.gnome.mutter]
+check-alive-timeout=uint32 20000
+experimental-features=['scale-monitor-framebuffer', 'variable-refresh-rate', 'xwayland-native-scaling']
+
+[org.gnome.Ptyxis]
+cursor-shape='underline'
+default-profile-uuid='2871e8027773ae74d6c87a5f659bbc74'
+profile-uuids=['2871e8027773ae74d6c87a5f659bbc74', '6f08121962231f1d28aeb5b8674ea4cd']
+
+[org.gnome.settings-daemon.plugins.color]
+night-light-enabled=true
+night-light-last-coordinates=(40.78, -73.97)
+
+[org.gnome.settings-daemon.plugins.media-keys]
+custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/', '/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1/']
+
+[org.gnome.shell]
+enabled-extensions=['bottom-overview@fthx', 'caffeine@patapon.info', 'clipboard-history@alexsaveau.dev', 'dash-to-dock@micxgx.gmail.com', 'gsconnect@andyholmes.github.io', 'just-perfection-desktop@just-perfection', 'mprisLabel@moon-0xff.github.com', 'paperwm@paperwm.github.com', 'weatheroclock@CleoMenezesJr.github.io']
+favorite-apps=['org.mozilla.firefox.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Ptyxis.desktop', 'com.visualstudio.code.desktop', 'md.obsidian.Obsidian.desktop', 'com.usebottles.bottles.desktop', 'com.valvesoftware.Steam.desktop', 'com.heroicgameslauncher.hgl.desktop', 'com.spotify.Client.desktop']
+
+[org.gnome.shell.weather]
+locations=[<(uint32 2, <('New York City, Central Park', 'KNYC', false, [(0.71180344078725644, -1.2909618758762367)], @a(dd) [])>)>]
+
+[org.gnome.shell.extensions.caffeine]
+inhibit-apps=['de.haeckerfelix.Shortwave.desktop', 'com.spotify.Client.desktop', 'com.github.taiko2k.tauonmb.desktop']
+nightlight-control='always'
+screen-blank='for-apps'
+trigger-apps-mode='on-focus'
+
+[org.gnome.shell.extensions.dash-to-dock]
+dock-position='LEFT'
+running-indicator-dominant-color=true
+running-indicator-style='DASHES'
+transparency-mode='DYNAMIC'
+
+[org.gnome.shell.extensions.just-perfection]
+clock-menu-position=1
+clock-menu-position-offset=9
+events-button=false
+power-icon=false
+quick-settings-dark-mode=false
+startup-status=0
+support-notifier-type=0
+window-demands-attention-focus=true
+workspace-thumbnail-to-main-view=true
+world-clock=false
+
+[org.gnome.shell.extensions.mpris-label]
+auto-switch-to-most-recent=true
+extension-index=4
+extension-place='left'
+mpris-sources-blacklist='Play Timer'
+
+[org.gtk.settings.file-chooser]
+clock-format='24h'
