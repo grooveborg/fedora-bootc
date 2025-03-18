@@ -244,10 +244,11 @@ EORUN
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -e
     # Remove /var/cache/libdnf5 now that it is not in use
-    cp /tmp/tmpfiles.conf /tmp/tmpfiles.conf.new
-    sed -i '/libdnf5/s/^# //g' /tmp/tmpfiles.conf.new
-    systemd-tmpfiles --remove /tmp/tmpfiles.conf.new
-    rm -f /tmp/tmpfiles.conf.new
+    tmpconf=$(mktemp -t tmpfiles.conf.XXXXXX)
+    cat /tmp/tmpfiles.conf > "$tmpconf"
+    sed -i '/libdnf5/s/^# //g' "$tmpconf"
+    systemd-tmpfiles --remove "$tmpconf"
+    rm "$tmpconf"
     # Lint, manually add directory/file warnings to tmpfiles.conf for deletion
     bootc container lint
 EORUN
