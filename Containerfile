@@ -12,28 +12,6 @@ COPY ./scripts /scripts
 FROM scratch AS stage-tmpfiles
 COPY tmpfiles.conf .
 
-# Build caps2esc
-FROM docker.io/library/fedora:${FEDORA_VERSION} AS caps2esc
-RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
-    dnf -y install boost-devel cmake gcc-c++ git libevdev-devel systemd-devel yaml-cpp-devel
-ENV CMAKE_FLAGS="-DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-RUN <<EORUN
-    set -eu
-    # Build interception-tools
-    git clone --depth 1 https://gitlab.com/interception/linux/tools.git interception-tools
-    cd interception-tools
-    cmake -B build $CMAKE_FLAGS
-    cmake --build build
-    mkdir /out
-    mv build/{intercept,mux,udevmon,uinput} /out
-    # Build caps2esc plugin
-    git clone --depth 1 https://gitlab.com/interception/linux/plugins/caps2esc.git
-    cd caps2esc
-    cmake -B build $CMAKE_FLAGS
-    cmake --build build
-    mv build/caps2esc /out
-EORUN
-
 # Build eza, the Fedora package is currently orphaned
 FROM docker.io/library/fedora:${FEDORA_VERSION} AS eza
 WORKDIR /out
@@ -48,7 +26,7 @@ RUN --mount=type=bind,from=stage-keys,src=/keys,dst=/tmp/keys \
     mkdir -p /etc/pki/containers && \
     cp /tmp/keys/* /etc/pki/containers/
 # Copy build artifacts into image
-COPY --from=caps2esc /out /usr/bin/
+COPY --from=ghcr.io/grooveborg/caps2esc . /usr/bin/
 COPY --from=eza /out/bin /usr/bin/
 # Add kernel arguments here
 COPY <<EOCOPY /usr/lib/bootc/kargs.d/00-custom.toml
