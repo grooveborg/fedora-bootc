@@ -12,13 +12,6 @@ COPY ./scripts /scripts
 FROM scratch AS stage-tmpfiles
 COPY tmpfiles.conf .
 
-# Build eza, the Fedora package is currently orphaned
-FROM docker.io/library/fedora:${FEDORA_VERSION} AS eza
-WORKDIR /out
-RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
-    dnf -y install cargo rust
-RUN cargo install --root . eza
-
 # Build bootc image
 FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}-x86_64
 # Copy public key into image
@@ -27,7 +20,7 @@ RUN --mount=type=bind,from=stage-keys,src=/keys,dst=/tmp/keys \
     cp /tmp/keys/* /etc/pki/containers/
 # Copy build artifacts into image
 COPY --from=ghcr.io/grooveborg/caps2esc . /usr/bin/
-COPY --from=eza /out/bin /usr/bin/
+COPY --from=ghcr.io/grooveborg/eza . /usr/bin/
 # Add kernel arguments here
 COPY <<EOCOPY /usr/lib/bootc/kargs.d/00-custom.toml
 kargs = ["amdgpu.ppfeaturemask=0xfff7ffff", "gpu_sched.sched_policy=0", "intel_iommu=on", "modprobe.blacklist=iTCO_wdt", "nowatchdog"]
