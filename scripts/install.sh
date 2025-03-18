@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # Create temporary wgetrc file
-tmprc=$(mktemp -p /tmp wget2rc.XXXXXX)
+tmprc=$(mktemp -t wget2rc.XXXXXX)
 cat <<EOF > "$tmprc"
 local_db = off
 verbose = off
