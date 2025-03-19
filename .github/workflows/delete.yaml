@@ -1,0 +1,35 @@
+name: Cleanup Old Images and Runs
+
+on:
+  schedule:
+    - cron: '0 0 1 * *'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref || github.run_id }}
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+
+    permissions:
+      actions: write
+      packages: write
+
+    steps:
+      - name: Delete images
+        uses: dataaxiom/ghcr-cleanup-action@v1
+        with:
+          packages: fedora-bootc
+          older-than: 30 days
+          delete-orphaned-images: true
+          keep-n-tagged: 6
+          keep-n-untagged: 18
+          dry-run: true
+
+      - name: Delete workflow runs
+        uses: Mattraks/delete-workflow-runs@v2
+        with:
+          repository: ${{ github.repository }}
+          retain_days: 30
+          keep_minimum_runs: 25
