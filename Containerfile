@@ -26,7 +26,7 @@ COPY <<EOCOPY /usr/lib/bootc/kargs.d/00-custom.toml
 kargs = ["amdgpu.ppfeaturemask=0xfff7ffff", "gpu_sched.sched_policy=0", "intel_iommu=on", "modprobe.blacklist=iTCO_wdt", "nowatchdog"]
 EOCOPY
 # Add repos here
-ENV COPR_REPOS=@kernel-vanilla/next,atim/starship,danayer/libdrm-git,danayer/linux-firmware-git,ilyaz/LACT,sentry/kernel-blu,varlad/zellij,xxmitsu/mesa-git
+ENV COPR_REPOS=atim/starship,ilyaz/LACT,varlad/zellij,xxmitsu/mesa-git
 ENV OTHER_REPOS=https://negativo17.org/repos/fedora-multimedia.repo
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -e
@@ -76,14 +76,8 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
     --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf \
     # Upgrade packages
     dnf -y upgrade \
-      # danayer/linux-firmware-git: For AMD RX 9070 support, remove once official repo is updated
-      amd-gpu-firmware \
-      # danayer/libdrm-git
-      libdrm \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       'libva*' \
-      # danayer/linux-firmware-git: for AMD RX 9070 support, remove once official repo is updated
-      linux-firmware \
       # xxmitsu/mesa-git: For RX 9070 support
       'mesa*' && \
     # Swap packages
