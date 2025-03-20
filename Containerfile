@@ -198,7 +198,7 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     cp -r /tmp/files/system/usr/share/* /usr/share/
     # sudoers drop-in file
     mkdir -p /etc/sudoers.d
-    cp /tmp/files/system/etc/sudoers.d/david /etc/sudoers.d/
+    cp /tmp/files/system/etc/sudoers.d/* /etc/sudoers.d/
 EORUN
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -eu
