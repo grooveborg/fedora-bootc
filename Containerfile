@@ -139,8 +139,6 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       zstd && \
     # Remove packages
     dnf -y remove \
-      firefox \
-      firefox-langpacks \
       gnome-classic-session \
       gnome-shell-extension-apps-menu \
       gnome-shell-extension-background-logo \
