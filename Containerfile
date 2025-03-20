@@ -4,7 +4,7 @@ FROM scratch AS stage-files
 COPY ./files /files
 
 FROM scratch AS stage-keys
-COPY cosign.pub /keys/fedora.pub
+COPY cosign.pub /keys/ghcr.io-grooveborg-fedora-bootc.pub
 
 FROM scratch AS stage-scripts
 COPY ./scripts /scripts
