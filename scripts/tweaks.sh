@@ -6,6 +6,9 @@ set -euo pipefail
 apps=(
   fish
   org.freedesktop.MalcontentControl
+  org.gnome.Software
+  org.gnome.SystemMonitor
+  org.gnome.Tour
   shredder
   yelp
 )
