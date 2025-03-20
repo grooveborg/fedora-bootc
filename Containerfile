@@ -26,8 +26,8 @@ COPY <<EOCOPY /usr/lib/bootc/kargs.d/00-custom.toml
 kargs = ["amdgpu.ppfeaturemask=0xfff7ffff", "gpu_sched.sched_policy=0", "intel_iommu=on", "modprobe.blacklist=iTCO_wdt", "nowatchdog"]
 EOCOPY
 # Add repos here
-ENV COPR_REPOS=atim/starship,ilyaz/LACT,varlad/zellij,xxmitsu/mesa-git
-ENV OTHER_REPOS=https://negativo17.org/repos/fedora-multimedia.repo
+ARG COPR_REPOS=atim/starship,ilyaz/LACT,varlad/zellij,xxmitsu/mesa-git
+ARG OTHER_REPOS=https://negativo17.org/repos/fedora-multimedia.repo
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -e
     # Add Copr repos
@@ -71,9 +71,9 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
     fi
 EORUN
 # Customize packages here
-ENV GNUPGHOME=/tmp/.gnupg
 RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
     --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf \
+    export GNUPGHOME=/tmp/.gnupg && \
     # Upgrade packages
     dnf -y upgrade \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
@@ -155,7 +155,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
     systemd-tmpfiles --remove /tmp/tmpfiles.conf
 # Add GNOME extensions here
 # Media Label and Controls (Mpris Label),PaperWM not yet compatible with GNOME 48
-ENV GNOME_EXT="Bottom Overview,Caffeine,Clipboard History,Dash to Dock,Just Perfection,5470"
+ARG GNOME_EXT="Bottom Overview,Caffeine,Clipboard History,Dash to Dock,Just Perfection,5470"
 # Install extensions
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
     /tmp/scripts/gnome-extensions.sh && \
@@ -164,7 +164,7 @@ RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
     /tmp/scripts/install.sh
 # Add Nerd Fonts here
-ENV NERD_FONTS=CommitMono,Meslo
+ARG NERD_FONTS=CommitMono,Meslo
 # Install fonts and enable tweaks
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts <<EORUN
     set -euo pipefail
@@ -177,8 +177,8 @@ RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts <<EORUN
     fc-cache --system-only --really-force /usr/share/fonts/adwaita-fonts
 EORUN
 # Enable systemd units here
-ENV ENABLED_SYSTEM_UNITS=bootc-fetch-apply-updates.timer,bootc-switch.service,caps2esc.service,dconf-update.service,flatpak-update.timer,I225-rescan.service,lactd.service,run-media-david-home.automount,suspend@david.service
-ENV ENABLED_USER_UNITS=gdctl.service
+ARG ENABLED_SYSTEM_UNITS=bootc-fetch-apply-updates.timer,bootc-switch.service,caps2esc.service,dconf-update.service,flatpak-update.timer,I225-rescan.service,lactd.service,run-media-david-home.automount,suspend@david.service
+ARG ENABLED_USER_UNITS=gdctl.service
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
     --mount=type=bind,from=stage-files,src=/files/system,dst=/tmp/files \
     /tmp/scripts/systemd.sh && \
