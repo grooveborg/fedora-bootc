@@ -130,7 +130,6 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       # negativo17
       steam-devices \
       tcpdump \
-      tmux \
       traceroute \
       wl-clipboard \
       # interception-tools dependency
