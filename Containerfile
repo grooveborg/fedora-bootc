@@ -148,7 +148,6 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       gnome-software-rpm-ostree \
       gnome-system-monitor \
       gnome-tour \
-      nano \
       totem-video-thumbnailer && \
     dnf clean all && \
     systemd-tmpfiles --remove --dry-run /tmp/tmpfiles.conf && \
