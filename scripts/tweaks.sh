@@ -4,14 +4,17 @@ set -euo pipefail
 
 # Hide desktop entries
 apps=(
-  /usr/share/applications/fish.desktop
-  /usr/share/applications/org.freedesktop.MalcontentControl.desktop
-  /usr/share/applications/shredder.desktop
-  /usr/share/applications/yelp.desktop
+  fish
+  org.freedesktop.MalcontentControl
+  org.gnome.Software
+  org.gnome.SystemMonitor
+  org.gnome.Tour
+  shredder
+  yelp
 )
 printf "Hiding desktop entries\n"
 for desktop_entry in "${apps[@]}"; do
-  printf "NoDisplay=true\n" >> "$desktop_entry"
+  printf "NoDisplay=true\n" >> /usr/share/applications/"$desktop_entry".desktop
 done
 
 # Remove GNOME Software from startup applications

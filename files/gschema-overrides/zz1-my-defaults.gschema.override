@@ -5,10 +5,10 @@ picture-uri-dark='file:///usr/share/backgrounds/gradient-zenith/wave-layer-7-pur
 [org.gnome.desktop.interface]
 accent-color='purple'
 color-scheme='prefer-dark'
-font-name='Adwaita Sans 11'
+# font-name='Adwaita Sans 11'
 gtk-theme='adw-gtk3-dark'
-monospace-font-name='Adwaita Mono 11'
-document-font-name='Adwaita Sans 11'
+monospace-font-name='CommitMono Nerd Font 11'
+# document-font-name='Adwaita Sans 11'
 
 [org.gnome.desktop.privacy]
 remove-old-temp-files=true
@@ -25,7 +25,7 @@ disabled=['org.gnome.Software.desktop']
 
 [org.gnome.desktop.wm.preferences]
 focus-mode='sloppy'
-titlebar-font='Adwaita Sans Bold 11'
+# titlebar-font='Adwaita Sans Bold 11'
 
 [org.gnome.mutter]
 check-alive-timeout=uint32 20000
@@ -46,6 +46,7 @@ custom-keybindings=['/org/gnome/settings-daemon/plugins/media-keys/custom-keybin
 [org.gnome.shell]
 enabled-extensions=['bottom-overview@fthx', 'caffeine@patapon.info', 'clipboard-history@alexsaveau.dev', 'dash-to-dock@micxgx.gmail.com', 'gsconnect@andyholmes.github.io', 'just-perfection-desktop@just-perfection', 'mprisLabel@moon-0xff.github.com', 'paperwm@paperwm.github.com', 'weatheroclock@CleoMenezesJr.github.io']
 favorite-apps=['org.mozilla.firefox.desktop', 'org.gnome.Nautilus.desktop', 'org.gnome.Ptyxis.desktop', 'com.visualstudio.code.desktop', 'md.obsidian.Obsidian.desktop', 'com.usebottles.bottles.desktop', 'com.valvesoftware.Steam.desktop', 'com.heroicgameslauncher.hgl.desktop', 'com.spotify.Client.desktop']
+welcome-dialog-last-shown-version='4294967295'
 
 [org.gnome.shell.weather]
 locations=[<(uint32 2, <('New York City, Central Park', 'KNYC', false, [(0.71180344078725644, -1.2909618758762367)], @a(dd) [])>)>]

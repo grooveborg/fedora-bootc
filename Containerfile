@@ -26,8 +26,8 @@ COPY <<EOCOPY /usr/lib/bootc/kargs.d/00-custom.toml
 kargs = ["amdgpu.ppfeaturemask=0xfff7ffff", "gpu_sched.sched_policy=0", "intel_iommu=on", "modprobe.blacklist=iTCO_wdt", "nowatchdog"]
 EOCOPY
 # Add repos here
-ENV COPR_REPOS=atim/starship,ilyaz/LACT,varlad/zellij,xxmitsu/mesa-git
-ENV OTHER_REPOS=https://negativo17.org/repos/fedora-multimedia.repo
+ARG COPR_REPOS=atim/starship,ilyaz/LACT,varlad/zellij,xxmitsu/mesa-git
+ARG OTHER_REPOS=https://negativo17.org/repos/fedora-multimedia.repo
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -e
     # Add Copr repos
@@ -46,11 +46,12 @@ RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.co
       for repo in "${other[@]}"; do
         dnf config-manager addrepo --from-repofile="$repo"
         if [[ $repo == https://negativo17.org/repos/fedora-multimedia.repo ]]; then
-          dnf config-manager setopt fedora-multimedia.priority=90
+          dnf config-manager setopt fedora-multimedia.priority=90 fedora-multimedia.exclude=steam-devices
         fi
       done
     fi
     if [[ -n $COPR_REPOS ]] || [[ -n $OTHER_REPOS ]]; then
+      systemd-tmpfiles --remove --dry-run /tmp/tmpfiles.conf
       systemd-tmpfiles --remove /tmp/tmpfiles.conf
     fi
 EORUN
@@ -67,13 +68,14 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       dnf -y upgrade 'kernel*'
       ls -ald /usr/lib/modules/*
       dnf clean all
+      systemd-tmpfiles --remove --dry-run /tmp/tmpfiles.conf
       systemd-tmpfiles --remove /tmp/tmpfiles.conf
     fi
 EORUN
 # Customize packages here
-ENV GNUPGHOME=/tmp/.gnupg
 RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
     --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf \
+    export GNUPGHOME=/tmp/.gnupg && \
     # Upgrade packages
     dnf -y upgrade \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
@@ -102,7 +104,6 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       gnome-shell-extension-gsconnect \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       # heif-pixbuf-loader \
-      inxi \
       lact \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       libfdk-aac \
@@ -110,6 +111,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       # libheif \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       libva-utils \
+      lshw \
       mangohud \
       nautilus-python \
       openrgb-udev-rules \
@@ -125,10 +127,8 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       rocm-smi \
       smartmontools \
       starship \
-      # negativo17
       steam-devices \
       tcpdump \
-      tmux \
       traceroute \
       wl-clipboard \
       # interception-tools dependency
@@ -138,8 +138,6 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       zstd && \
     # Remove packages
     dnf -y remove \
-      firefox \
-      firefox-langpacks \
       gnome-classic-session \
       gnome-shell-extension-apps-menu \
       gnome-shell-extension-background-logo \
@@ -147,15 +145,13 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       gnome-shell-extension-places-menu \
       gnome-shell-extension-window-list \
       gnome-software-rpm-ostree \
-      gnome-system-monitor \
-      gnome-tour \
-      nano \
       totem-video-thumbnailer && \
     dnf clean all && \
+    systemd-tmpfiles --remove --dry-run /tmp/tmpfiles.conf && \
     systemd-tmpfiles --remove /tmp/tmpfiles.conf
 # Add GNOME extensions here
 # Media Label and Controls (Mpris Label),PaperWM not yet compatible with GNOME 48
-ENV GNOME_EXT="Bottom Overview,Caffeine,Clipboard History,Dash to Dock,Just Perfection,5470"
+ARG GNOME_EXT="Bottom Overview,Caffeine,Clipboard History,Dash to Dock,Just Perfection,5470"
 # Install extensions
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
     /tmp/scripts/gnome-extensions.sh && \
@@ -164,21 +160,16 @@ RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
     /tmp/scripts/install.sh
 # Add Nerd Fonts here
-ENV NERD_FONTS=CommitMono,Meslo
+ARG NERD_FONTS=CommitMono
 # Install fonts and enable tweaks
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts <<EORUN
     set -euo pipefail
     /tmp/scripts/nerd-fonts.sh
     /tmp/scripts/tweaks.sh
-    download_url=https://download.gnome.org/sources/adwaita-fonts/48/adwaita-fonts-48.0.tar.xz
-    printf "Downloading Adwaita from %s\n" "$download_url"
-    curl -fsSL "$download_url" | tar -xJf - -C /usr/share/fonts --one-top-level=adwaita-fonts
-    printf "Downloaded Adwaita\n"
-    fc-cache --system-only --really-force /usr/share/fonts/adwaita-fonts
 EORUN
 # Enable systemd units here
-ENV ENABLED_SYSTEM_UNITS=bootc-fetch-apply-updates.timer,bootc-switch.service,caps2esc.service,dconf-update.service,flatpak-update.timer,I225-rescan.service,lactd.service,run-media-david-home.automount,suspend@david.service
-ENV ENABLED_USER_UNITS=gdctl.service
+ARG ENABLED_SYSTEM_UNITS=bootc-fetch-apply-updates.timer,bootc-switch.service,caps2esc.service,dconf-update.service,flatpak-update.timer,I225-rescan.service,lactd.service,run-media-david-home.automount,suspend@david.service
+ARG ENABLED_USER_UNITS=gdctl.service
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
     --mount=type=bind,from=stage-files,src=/files/system,dst=/tmp/files \
     /tmp/scripts/systemd.sh && \
@@ -207,14 +198,15 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     cp -r /tmp/files/system/usr/share/* /usr/share/
     # sudoers drop-in file
     mkdir -p /etc/sudoers.d
-    cp /tmp/files/system/etc/sudoers.d/david /etc/sudoers.d/
+    cp /tmp/files/system/etc/sudoers.d/* /etc/sudoers.d/
 EORUN
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
-    set -e
-    # Remove /var/cache/libdnf5 now that it is not in use
+    set -eu
+    # Remove empty /var/cache/libdnf5 now that the cache mount is unneeded
     tmpconf=$(mktemp -t tmpfiles.conf.XXXXXX)
     cat /tmp/tmpfiles.conf > "$tmpconf"
-    sed -i '/libdnf5/s/^# //g' "$tmpconf"
+    sed -i '/libdnf5/s/^x/R/' "$tmpconf"
+    systemd-tmpfiles --remove --dry-run "$tmpconf"
     systemd-tmpfiles --remove "$tmpconf"
     rm "$tmpconf"
     # Lint, manually add directory/file warnings to tmpfiles.conf for deletion
