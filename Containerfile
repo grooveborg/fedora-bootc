@@ -167,7 +167,7 @@ RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
     /tmp/scripts/install.sh
 # Add Nerd Fonts here
-ARG NERD_FONTS=CommitMono,Meslo
+ARG NERD_FONTS=CommitMono
 # Install fonts and enable tweaks
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts <<EORUN
     set -euo pipefail
