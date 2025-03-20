@@ -173,11 +173,6 @@ RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts <<EORUN
     set -euo pipefail
     /tmp/scripts/nerd-fonts.sh
     /tmp/scripts/tweaks.sh
-    download_url=https://download.gnome.org/sources/adwaita-fonts/48/adwaita-fonts-48.0.tar.xz
-    printf "Downloading Adwaita from %s\n" "$download_url"
-    curl -fsSL "$download_url" | tar -xJf - -C /usr/share/fonts --one-top-level=adwaita-fonts
-    printf "Downloaded Adwaita\n"
-    fc-cache --system-only --really-force /usr/share/fonts/adwaita-fonts
 EORUN
 # Enable systemd units here
 ARG ENABLED_SYSTEM_UNITS=bootc-fetch-apply-updates.timer,bootc-switch.service,caps2esc.service,dconf-update.service,flatpak-update.timer,I225-rescan.service,lactd.service,run-media-david-home.automount,suspend@david.service
