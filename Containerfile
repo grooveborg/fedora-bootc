@@ -104,7 +104,6 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       gnome-shell-extension-gsconnect \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       # heif-pixbuf-loader \
-      inxi \
       lact \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       libfdk-aac \
@@ -112,6 +111,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       # libheif \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       libva-utils \
+      lshw \
       mangohud \
       nautilus-python \
       openrgb-udev-rules \
