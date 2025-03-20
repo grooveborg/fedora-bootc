@@ -51,6 +51,7 @@ RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.co
       done
     fi
     if [[ -n $COPR_REPOS ]] || [[ -n $OTHER_REPOS ]]; then
+      systemd-tmpfiles --remove --dry-run /tmp/tmpfiles.conf
       systemd-tmpfiles --remove /tmp/tmpfiles.conf
     fi
 EORUN
@@ -67,6 +68,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       dnf -y upgrade 'kernel*'
       ls -ald /usr/lib/modules/*
       dnf clean all
+      systemd-tmpfiles --remove --dry-run /tmp/tmpfiles.conf
       systemd-tmpfiles --remove /tmp/tmpfiles.conf
     fi
 EORUN
@@ -152,6 +154,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       nano \
       totem-video-thumbnailer && \
     dnf clean all && \
+    systemd-tmpfiles --remove --dry-run /tmp/tmpfiles.conf && \
     systemd-tmpfiles --remove /tmp/tmpfiles.conf
 # Add GNOME extensions here
 # Media Label and Controls (Mpris Label),PaperWM not yet compatible with GNOME 48
@@ -210,11 +213,12 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     cp /tmp/files/system/etc/sudoers.d/david /etc/sudoers.d/
 EORUN
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
-    set -e
-    # Remove /var/cache/libdnf5 now that it is not in use
+    set -eu
+    # Remove empty /var/cache/libdnf5 now that the cache mount is unneeded
     tmpconf=$(mktemp -t tmpfiles.conf.XXXXXX)
     cat /tmp/tmpfiles.conf > "$tmpconf"
-    sed -i '/libdnf5/s/^# //g' "$tmpconf"
+    sed -i '/libdnf5/s/^x/R/' "$tmpconf"
+    systemd-tmpfiles --remove --dry-run "$tmpconf"
     systemd-tmpfiles --remove "$tmpconf"
     rm "$tmpconf"
     # Lint, manually add directory/file warnings to tmpfiles.conf for deletion
