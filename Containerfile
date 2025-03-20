@@ -46,7 +46,7 @@ RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.co
       for repo in "${other[@]}"; do
         dnf config-manager addrepo --from-repofile="$repo"
         if [[ $repo == https://negativo17.org/repos/fedora-multimedia.repo ]]; then
-          dnf config-manager setopt fedora-multimedia.priority=90
+          dnf config-manager setopt fedora-multimedia.priority=90 fedora-multimedia.exclude=steam-devices
         fi
       done
     fi
@@ -127,7 +127,6 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       rocm-smi \
       smartmontools \
       starship \
-      # negativo17
       steam-devices \
       tcpdump \
       traceroute \
