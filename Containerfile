@@ -129,6 +129,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       starship \
       steam-devices \
       tcpdump \
+      tldr \
       traceroute \
       wl-clipboard \
       # interception-tools dependency
