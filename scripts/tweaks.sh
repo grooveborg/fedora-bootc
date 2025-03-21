@@ -4,7 +4,6 @@ set -euo pipefail
 
 # Hide desktop entries
 apps=(
-  fish
   org.freedesktop.MalcontentControl
   org.gnome.Software
   org.gnome.SystemMonitor
