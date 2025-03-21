@@ -173,9 +173,7 @@ ARG ENABLED_SYSTEM_UNITS=bootc-fetch-apply-updates.timer,bootc-switch.service,ca
 ARG ENABLED_USER_UNITS=gdctl.service
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
     --mount=type=bind,from=stage-files,src=/files/system,dst=/tmp/files \
-    /tmp/scripts/systemd.sh && \
-    # Set image tag for bootc-switch.service
-    sed -i "11s,\"',\":$(rpm -E %fedora)'," /usr/lib/systemd/system/bootc-switch.service
+    /tmp/scripts/systemd.sh
 # Compile gschema overrides and copy dconf keyfiles
 RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     set -e
