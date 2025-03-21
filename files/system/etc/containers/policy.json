@@ -9,7 +9,7 @@
       "ghcr.io/grooveborg/fedora-bootc": [
         {
           "type": "sigstoreSigned",
-          "keyPath": "/etc/pki/containers/fedora.pub",
+          "keyPath": "/etc/pki/containers/ghcr.io-grooveborg-fedora-bootc.pub",
           "signedIdentity": {
             "type": "matchRepository"
           }
