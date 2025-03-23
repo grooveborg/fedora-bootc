@@ -20,7 +20,6 @@ RUN --mount=type=bind,from=stage-keys,src=/keys,dst=/tmp/keys \
     cp /tmp/keys/* /etc/pki/containers/
 # Copy build artifacts into image
 COPY --from=ghcr.io/grooveborg/caps2esc . /usr/bin/
-COPY --from=ghcr.io/grooveborg/eza . /usr/bin/
 # Add kernel arguments here
 COPY <<EOCOPY /usr/lib/bootc/kargs.d/00-custom.toml
 kargs = ["amdgpu.ppfeaturemask=0xfff7ffff", "gpu_sched.sched_policy=0", "intel_iommu=on", "modprobe.blacklist=iTCO_wdt", "nowatchdog"]

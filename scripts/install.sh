@@ -28,9 +28,24 @@ api_url=https://api.github.com/repos/joschi/dive/releases/latest
 download_url=$(curl -fsSL $api_url | grep -o "https.*linux_amd64.tar.gz")
 curl -fsSL "$download_url" | tar -xzf - -C /usr/bin dive
 
-# Install fish completions
-printf "Installing fish completions\n"
-wget -P /usr/share/fish/vendor_completions.d https://github.com/eza-community/eza/raw/refs/heads/main/completions/fish/eza.fish
+# Install eza
+printf "Installing eza\n"
+api_url=https://api.github.com/repos/eza-community/eza/releases/latest
+readarray -t download_urls < <(curl -fsSL $api_url | jq -r '.assets[] | select(.name | match("(completions|eza_x.+gnu|man).+gz$")) | .browser_download_url')
+for url in "${download_urls[@]}"; do
+  if [[ $url =~ completions ]]; then
+    curl -fsSL "$url" | tar -xzf - -C /usr/share/fish/vendor_completions.d --strip=3 '*/eza.fish'
+  elif [[ $url =~ x86 ]]; then
+    curl -fsSL "$url" | tar -xzf - -C /usr/bin '*/eza'
+  elif [[ $url =~ man ]]; then
+    tmpdir=$(mktemp -d)
+    curl -fsSL "$url" | tar -xzf - -C "$tmpdir" --strip=3
+    gzip "$tmpdir"/*
+    mv "$tmpdir"/eza.1.gz /usr/share/man/man1/
+    mv "$tmpdir"/eza_colors* /usr/share/man/man5/
+    rm -rf "$tmpdir"
+  fi
+done
 
 # Install The Logfile Navigator
 printf "Installing lnav\n"
