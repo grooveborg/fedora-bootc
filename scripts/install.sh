@@ -53,28 +53,48 @@ api_url=https://api.github.com/repos/tstack/lnav/releases/latest
 download_url=$(curl -fsSL $api_url | grep -o "https.*x86_64.zip")
 tmpdir=$(mktemp -d)
 wget -P "$tmpdir" "$download_url"
-unzip -jqd /usr/bin "$tmpdir"/\* \*/lnav
+unzip -jqd "$tmpdir" "$tmpdir/*" '*/lnav*'
+mv "$tmpdir"/lnav /usr/bin/
+gzip "$tmpdir"/lnav.1
+mv "$tmpdir"/lnav.1.gz /usr/share/man/man1/
+rm -rf "$tmpdir"
 
 # Install micro
 printf "Installing micro\n"
 api_url=https://api.github.com/repos/zyedidia/micro/releases/latest
 download_url=$(curl -fsSL $api_url | grep -oP 'https.*linux64.tar.gz(?!.sha)')
-curl -fsSL "$download_url" | tar -xzf - -C /usr/bin --strip=1 \*/micro
+tmpdir=$(mktemp -d)
+curl -fsSL "$download_url" | tar -xzf - -C "$tmpdir" --strip=1
+mv "$tmpdir"/micro /usr/bin/
+gzip "$tmpdir"/micro.1
+mv "$tmpdir"/micro.1.gz /usr/share/man/man1/
+rm -rf "$tmpdir"
 
 # Install xh
 printf "Installing xh\n"
 api_url=https://api.github.com/repos/ducaale/xh/releases/latest
 download_url=$(curl -fsSL $api_url | grep -o "https.*x86_64.*musl.tar.gz")
-curl -fsSL "$download_url" | tar -xzf - -C /usr/bin --strip=1 \*/xh
-wget -P /usr/share/fish/vendor_completions.d https://github.com/ducaale/xh/raw/refs/heads/master/completions/xh.fish
-cd /usr/bin && ln -s ./xh ./xhs
+tmpdir=$(mktemp -d)
+curl -fsSL "$download_url" | tar -xzf - -C "$tmpdir" --strip=1
+mv "$tmpdir"/xh /usr/bin/
+cd /usr/bin && ln -s xh xhs
+mv "$tmpdir"/completions/xh.fish /usr/share/fish/vendor_completions.d/
+gzip "$tmpdir"/doc/xh.1
+mv "$tmpdir"/doc/xh.1.gz /usr/share/man/man1/
+cd /usr/share/man/man1 && ln -s xh.1.gz xhs.1.gz
+rm -rf "$tmpdir"
 
 # Install yq
 printf "Installing yq\n"
 api_url=https://api.github.com/repos/mikefarah/yq/releases/latest
 download_url=$(curl -fsSL $api_url | grep -o "https.*linux_amd64.tar.gz")
-curl -fsSL "$download_url" | tar --transform='s/yq_linux_amd64/yq/' -xzf - -C /usr/bin \*/yq_linux_amd64
+tmpdir=$(mktemp -d)
+curl -fsSL "$download_url" | tar -xzf - -C "$tmpdir"
+mv "$tmpdir"/yq_linux_amd64 /usr/bin/yq
+gzip "$tmpdir"/yq.1
+mv "$tmpdir"/yq.1.gz /usr/share/man/man1/
 yq shell-completion fish > /usr/share/fish/vendor_completions.d/yq.fish
+rm -rf "$tmpdir"
 
-# Cleanup
-rm -rf "$tmpdir" "$tmprc"
+# Cleanup temporary wgetrc file
+rm -rf "$tmprc"
