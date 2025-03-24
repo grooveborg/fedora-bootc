@@ -34,9 +34,7 @@ RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.co
       IFS=',' read -a copr <<< "$COPR_REPOS"
       for repo in "${copr[@]}"; do
         dnf -y copr enable "$repo" 2> >(grep api);
-        if [[ $repo == xxmitsu/mesa-git ]]; then
-          dnf config-manager setopt copr:copr.fedorainfracloud.org:xxmitsu:mesa-git.priority=80
-        fi
+        dnf config-manager setopt copr:copr.fedorainfracloud.org:${repo////:}.priority=98
       done
     fi
     # Add non-Copr repos
@@ -45,7 +43,7 @@ RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.co
       for repo in "${other[@]}"; do
         dnf config-manager addrepo --from-repofile="$repo"
         if [[ $repo == https://negativo17.org/repos/fedora-multimedia.repo ]]; then
-          dnf config-manager setopt fedora-multimedia.priority=90 fedora-multimedia.exclude=steam-devices
+          dnf config-manager setopt fedora-multimedia.priority=99 fedora-multimedia.exclude=steam-devices
         fi
       done
     fi
