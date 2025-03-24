@@ -16,6 +16,14 @@ api_url=https://api.github.com/repos/ip7z/7zip/releases/latest
 download_url=$(curl -fsSL $api_url | grep -o "https.*x64.*xz")
 curl -fsSL "$download_url" | tar -xJf - -C /usr/bin 7zz
 
+# Install broot
+printf "Installing broot\n"
+wget -P /usr/bin/ https://dystroy.org/broot/download/x86_64-linux/broot
+wget -P /usr/share/fish/vendor_completions.d/ https://dystroy.org/broot/download/completion/broot.fish
+chmod 755 /usr/bin/broot
+broot --print-shell-function fish > /usr/share/fish/vendor_functions.d/br.fish
+broot --set-install-state installed
+
 # Install chezmoi
 printf "Installing chezmoi\n"
 wget https://github.com/twpayne/chezmoi/releases/latest/download/chezmoi-linux-amd64 -O /usr/bin/chezmoi
