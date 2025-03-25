@@ -18,11 +18,10 @@ curl -fsSL "$download_url" | tar -xJf - -C /usr/bin 7zz
 
 # Install broot
 printf "Installing broot\n"
-wget -P /usr/bin/ https://dystroy.org/broot/download/x86_64-linux/broot
-wget -P /usr/share/fish/vendor_completions.d/ https://dystroy.org/broot/download/completion/broot.fish
+wget -P /usr/bin https://dystroy.org/broot/download/x86_64-linux/broot
+wget -P /usr/share/fish/vendor_completions.d https://dystroy.org/broot/download/completion/broot.fish
 chmod 755 /usr/bin/broot
 broot --print-shell-function fish > /usr/share/fish/vendor_functions.d/br.fish
-broot --set-install-state installed
 
 # Install chezmoi
 printf "Installing chezmoi\n"
