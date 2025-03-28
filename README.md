@@ -16,7 +16,6 @@ sudo podman run \
   quay.io/centos-bootc/bootc-image-builder:latest \
   --type anaconda-iso \
   --chown 1000:1000 \
-  --use-librepo \
   ghcr.io/grooveborg/fedora-bootc:latest
 ```
 
@@ -48,6 +47,5 @@ sudo podman run \
   quay.io/centos-bootc/bootc-image-builder:latest \
   --type anaconda-iso \
   --chown 1000:1000 \
-  --use-librepo \
   localhost/grooveborg/fedora-bootc:latest
 ```
