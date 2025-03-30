@@ -148,8 +148,8 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
     systemd-tmpfiles --remove --dry-run /tmp/tmpfiles.conf && \
     systemd-tmpfiles --remove /tmp/tmpfiles.conf
 # Add GNOME extensions here
-# Media Label and Controls (Mpris Label),PaperWM not yet compatible with GNOME 48
-ARG GNOME_EXT="Bottom Overview,Caffeine,Clipboard History,Dash to Dock,Just Perfection,5470"
+# Media Label and Controls (Mpris Label) not yet compatible with GNOME 48
+ARG GNOME_EXT="Bottom Overview,Caffeine,Clipboard History,Dash to Dock,Just Perfection,PaperWM,5470"
 # Install extensions
 RUN --mount=type=bind,from=stage-scripts,src=/scripts,dst=/tmp/scripts \
     /tmp/scripts/gnome-extensions.sh && \
