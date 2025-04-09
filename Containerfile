@@ -184,7 +184,7 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
 EORUN
 # Copy miscellaneous files into image
 RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
-    set -e
+    set -eo pipefail
     printf "Copying miscellaneous files\n"
     # udev rules
     cp /tmp/files/system/etc/udev/rules.d/* /etc/udev/rules.d/
@@ -196,7 +196,7 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     cp -r /tmp/files/system/usr/share/* /usr/share/
     # sudoers drop-in file
     mkdir -p /etc/sudoers.d
-    cp /tmp/files/system/etc/sudoers.d/* /etc/sudoers.d/
+    printf "Defaults timestamp_timeout=60\n" | tee /etc/sudoers.d/timestamp_timeout
 EORUN
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -eu
