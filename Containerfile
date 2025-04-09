@@ -197,6 +197,8 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     # sudoers drop-in file
     mkdir -p /etc/sudoers.d
     printf "Defaults timestamp_timeout=60\n" | tee /etc/sudoers.d/timestamp_timeout
+    # Load module for OpenRGB
+    printf "i2c_dev\n" | tee /etc/modules-load.d/i2c.conf
 EORUN
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -eu
