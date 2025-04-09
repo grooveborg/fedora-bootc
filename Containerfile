@@ -111,6 +111,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       lshw \
       mangohud \
       nautilus-python \
+      openrgb \
       openrgb-udev-rules \
       openssl \
       pam-u2f \
