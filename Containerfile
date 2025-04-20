@@ -208,6 +208,13 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     if [[ -f /etc/vulkan/icd.d/amd_icd64.json ]]; then
       printf "AMD_VULKAN_ICD=RADV\n" | tee -a /etc/environment >/dev/null
     fi
+    # Modify sysfs to enable MangoHud to monitor Intel CPU power usage
+    if [[ -f /usr/bin/mangohud ]]; then
+      printf "%s\n%s\n" \
+      "# MangoHud needs read permission to monitor Intel CPU power usage" \
+      "z /sys/class/powercap/intel-rapl/intel-rapl:0/energy_uj 0404 - - - -" | \
+      tee /etc/tmpfiles.d/cpu-power.conf >/dev/null
+    fi
 EORUN
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -eu
