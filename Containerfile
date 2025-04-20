@@ -74,6 +74,9 @@ EORUN
 RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
     --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf \
     export GNUPGHOME=/tmp/.gnupg && \
+    # Get latest AMDVLK package URL from GitHub
+    api_url=https://api.github.com/repos/GPUOpen-Drivers/AMDVLK/releases/latest && \
+    amdvlk_url=$(curl -fsSL $api_url | grep -o "https.*x86_64.rpm") && \
     # Upgrade packages
     dnf -y upgrade \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
@@ -86,6 +89,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
     dnf -y install \
       adw-gtk3-theme \
       age \
+      "$amdvlk_url" \
       bat \
       btop \
       duperemove \
@@ -200,6 +204,10 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     printf "Defaults timestamp_timeout=60\n" | tee /etc/sudoers.d/timestamp_timeout >/dev/null
     # Load module for OpenRGB
     printf "i2c_dev\n" | tee /etc/modules-load.d/i2c.conf >/dev/null
+    # If the AMDVLK driver is installed, prioritize RADV instead
+    if [[ -f /etc/vulkan/icd.d/amd_icd64.json ]]; then
+      printf "AMD_VULKAN_ICD=RADV\n" | tee -a /etc/environment >/dev/null
+    fi
 EORUN
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -eu
