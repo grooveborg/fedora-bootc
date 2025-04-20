@@ -1,0 +1,5 @@
+[org/gnome/shell/extensions/mpris-label]
+auto-switch-to-most-recent=true
+extension-index=4
+extension-place='left'
+mpris-sources-blacklist='Play Timer'
