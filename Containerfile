@@ -25,7 +25,7 @@ COPY <<EOCOPY /usr/lib/bootc/kargs.d/00-custom.toml
 kargs = ["amdgpu.ppfeaturemask=0xfff7ffff", "gpu_sched.sched_policy=0", "intel_iommu=on", "modprobe.blacklist=iTCO_wdt", "nowatchdog"]
 EOCOPY
 # Add repos here
-ARG COPR_REPOS=atim/starship,ilyaz/LACT,varlad/zellij,xxmitsu/mesa-git
+ARG COPR_REPOS=atim/starship,faugus/faugus-launcher,ilyaz/LACT,varlad/zellij,xxmitsu/mesa-git
 ARG OTHER_REPOS=https://negativo17.org/repos/fedora-multimedia.repo
 RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
     set -e
@@ -89,7 +89,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       bat \
       btop \
       duperemove \
-      # faugus-launcher \
+      faugus-launcher \
       fd-find \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       ffmpeg \
