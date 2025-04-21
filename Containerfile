@@ -202,8 +202,13 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     # sudoers drop-in file
     mkdir -p /etc/sudoers.d
     printf "Defaults timestamp_timeout=60\n" | tee /etc/sudoers.d/timestamp_timeout >/dev/null
-    # Load module for OpenRGB
-    printf "i2c_dev\n" | tee /etc/modules-load.d/i2c.conf >/dev/null
+    # Load module for OpenRGB and motherboard sensors
+    printf "%s\n%s\n%s\n%s\n" \
+    "# Allow control of RGB RAM via OpenRGB" \
+    "i2c_dev" \
+    "# Allow monitoring of Nuvoton motherboard sensors" \
+    "nct6775" | \
+    tee /etc/modules-load.d/60-z690.conf >/dev/null
     # If the AMDVLK driver is installed, prioritize RADV instead
     if [[ -f /etc/vulkan/icd.d/amd_icd64.json ]]; then
       printf "AMD_VULKAN_ICD=RADV\n" | tee -a /etc/environment >/dev/null
