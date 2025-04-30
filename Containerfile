@@ -199,6 +199,8 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     cp -r /tmp/files/system/etc/containers/* /etc/containers/
     # Custom GNOME backgrounds
     cp -r /tmp/files/system/usr/share/* /usr/share/
+    # Scripts
+    cp /tmp/files/system/usr/local/bin/* /usr/local/bin/
     # sudoers drop-in file
     mkdir -p /etc/sudoers.d
     printf "Defaults timestamp_timeout=60\n" | tee /etc/sudoers.d/timestamp_timeout >/dev/null

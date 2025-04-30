@@ -1,9 +1,4 @@
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0]
-binding='<Super>minus'
-command='gdctl set -LpM DP-1 --mode 2560x1440@119.998+vrr -y 560 -LM HDMI-1 --mode 2560x1440@59.951 -t 270 -x 2560'
-name='Enable LG Display'
-
-[org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1]
-binding='<Shift><Super>minus'
-command='gdctl set -LpM DP-1 --mode 2560x1440@119.998+vrr'
-name='Disable LG Display'
+binding='<Alt><Super>m'
+command='/usr/local/bin/toggle_display.sh'
+name='Toggle LG Display'
