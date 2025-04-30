@@ -106,7 +106,6 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       gnome-shell-extension-gsconnect \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       heif-pixbuf-loader \
-      intel-lpmd \
       lact-libadwaita \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       libfdk-aac \
