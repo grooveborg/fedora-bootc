@@ -56,14 +56,14 @@ EORUN
 # Replace default kernel with kernel from Copr
 RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
     --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.conf <<EORUN
-    set -e
+    set -eo pipefail
     if [[ -n $COPR_REPOS ]] && [[ $COPR_REPOS =~ kernel ]]; then
       if ! grep -q layout=ostree /usr/lib/kernel/install.conf; then
         printf "layout=ostree\n" >> /usr/lib/kernel/install.conf
       fi
-      # Exclude official Fedora kernels
-      dnf config-manager setopt updates.exclude=kernel*
-      dnf -y upgrade 'kernel*'
+      copr_repo=$(tr ',' '\n' <<< "$COPR_REPOS" | grep -o '.*kernel.*')
+      copr_repo=${copr_repo/@/group_}
+      dnf -y upgrade kernel kernel-core kernel-modules kernel-modules-core kernel-modules-extra --repo=copr:copr.fedorainfracloud.org:"${copr_repo////:}"
       ls -ald /usr/lib/modules/*
       dnf clean all
       systemd-tmpfiles --remove --dry-run /tmp/tmpfiles.conf
