@@ -35,7 +35,7 @@ RUN --mount=type=bind,from=stage-tmpfiles,src=tmpfiles.conf,dst=/tmp/tmpfiles.co
       for repo in "${copr[@]}"; do
         dnf -y copr enable "$repo" 2> >(grep api);
         repo=${repo/@/group_}
-        dnf config-manager setopt copr:copr.fedorainfracloud.org:${repo////:}.priority=98
+        dnf config-manager setopt copr:copr.fedorainfracloud.org:"${repo////:}".priority=98
       done
     fi
     # Add non-Copr repos
