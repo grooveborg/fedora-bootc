@@ -204,7 +204,7 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     mkdir -p /etc/sudoers.d
     printf "Defaults timestamp_timeout=60\n" | tee /etc/sudoers.d/timestamp_timeout >/dev/null
     # Load module for OpenRGB and motherboard sensors
-    printf "%s\n%s\n%s\n%s\n" \
+    printf "%s\n" \
     "# Allow control of RGB RAM via OpenRGB" \
     "i2c_dev" \
     "# Allow monitoring of Nuvoton motherboard sensors" \
@@ -216,7 +216,7 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     fi
     # Modify sysfs to enable MangoHud to monitor Intel CPU power usage
     if [[ -f /usr/bin/mangohud ]]; then
-      printf "%s\n%s\n" \
+      printf "%s\n" \
       "# MangoHud needs read permission to monitor Intel CPU power usage" \
       "z /sys/class/powercap/intel-rapl/intel-rapl:0/energy_uj 0404 - - - -" | \
       tee /etc/tmpfiles.d/cpu-power.conf >/dev/null
