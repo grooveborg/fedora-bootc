@@ -199,7 +199,7 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     # Custom GNOME backgrounds
     cp -r /tmp/files/system/usr/share/* /usr/share/
     # Scripts
-    cp /tmp/files/system/usr/local/bin/* /usr/local/bin/
+    cp /tmp/files/system/usr/bin/* /usr/bin/
     # sudoers drop-in file
     mkdir -p /etc/sudoers.d
     printf "Defaults timestamp_timeout=60\n" | tee /etc/sudoers.d/timestamp_timeout >/dev/null

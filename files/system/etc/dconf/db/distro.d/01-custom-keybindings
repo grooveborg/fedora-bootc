@@ -1,9 +1,9 @@
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0]
 binding='<Alt><Super>m'
-command='/usr/local/bin/toggle_display.sh'
+command='/usr/bin/toggle_display'
 name='Toggle LG Display'
 
 [org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom1]
 binding='<Alt><Super>b'
-command='/usr/local/bin/toggle_hdr.sh'
+command='/usr/bin/toggle_hdr'
 name='Toggle HDR'
