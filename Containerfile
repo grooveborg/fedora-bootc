@@ -113,6 +113,7 @@ RUN --mount=type=cache,dst=/var/cache/libdnf5,id=dnf-cache,sharing=locked \
       libheif \
       # negativo17: Replace multimedia packages to enable patent-encumbered codecs
       libva-utils \
+      lm_sensors \
       lshw \
       mangohud \
       nautilus-python \
@@ -200,6 +201,8 @@ RUN --mount=type=bind,from=stage-files,src=/files,dst=/tmp/files <<EORUN
     cp -r /tmp/files/system/usr/share/* /usr/share/
     # Scripts
     cp /tmp/files/system/usr/bin/* /usr/bin/
+    # libsensors configuration, used by lm_sensors
+    cp /tmp/files/system/etc/sensors.d/* /etc/sensors.d/
     # sudoers drop-in file
     mkdir -p /etc/sudoers.d
     printf "Defaults timestamp_timeout=60\n" | tee /etc/sudoers.d/timestamp_timeout >/dev/null
