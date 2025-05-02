@@ -21,11 +21,10 @@ jobs:
         uses: dataaxiom/ghcr-cleanup-action@v1
         with:
           packages: fedora-bootc
-          older-than: 30 days
+          older-than: 7 days
+          keep-n-tagged: 0
+          keep-n-untagged: 0
           delete-orphaned-images: true
-          keep-n-tagged: 6
-          keep-n-untagged: 18
-          dry-run: true
 
       - name: Delete workflow runs
         uses: Mattraks/delete-workflow-runs@v2
