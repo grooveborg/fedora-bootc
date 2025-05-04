@@ -13,7 +13,7 @@ FROM scratch AS stage-tmpfiles
 COPY tmpfiles.conf .
 
 # Build bootc image
-FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}-x86_64
+FROM quay.io/fedora-ostree-desktops/silverblue:${FEDORA_VERSION}
 # Copy public key into image
 RUN --mount=type=bind,from=stage-keys,src=/keys,dst=/tmp/keys \
     mkdir -p /etc/pki/containers && \
